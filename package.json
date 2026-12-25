@@ -1,0 +1,30 @@
+{
+  "name": "listingrail-sheets-addon",
+  "version": "1.0.0",
+  "description": "MIT-licensed Google Sheets Add-on (Google Workspace Marketplace / Apps Script V8) for importing live real-estate listings and daily market diffs from 24 portals via Listingrail Managed B2B Data Feeds.",
+  "license": "MIT",
+  "homepage": "https://listingrail.com/feeds/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/benthepythondev00/listingrail-sheets-addon.git"
+  },
+  "keywords": [
+    "google-sheets",
+    "google-workspace-marketplace",
+    "google-apps-script",
+    "real-estate-data",
+    "rental-listings",
+    "b2b-data-feeds",
+    "property-data",
+    "listingrail"
+  ],
+  "scripts": {
+    "test": "node --test tests/core.test.mjs",
+    "verify:live": "node examples/verify-live.mjs",
+    "clasp:push": "npx @google/clasp push",
+    "clasp:deploy": "npx @google/clasp deploy --description 'Listingrail Data Feeds v1.0.0'"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Listingrail Data Feeds</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f4c81;
+      --accent-hover: #0a365c;
+      --ok-bg: #ecfdf5;
+      --ok-text: #065f46;
+      --err-bg: #fef2f2;
+      --err-text: #991b1b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text);
+      background: var(--bg);
+    }
+    h1 {
+      font-size: 16px;
+      margin: 0 0 4px;
+      font-weight: 700;
+    }
+    .subtitle {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .card h2 {
+      font-size: 13px;
+      margin: 0 0 8px;
+      font-weight: 600;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      margin: 8px 0 4px;
+      color: var(--text);
+    }
+    input, select {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+    }
+    .row > div { flex: 1; }
+    button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 8px 10px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-hover); }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    button.secondary {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button.secondary:hover { background: #f1f5f9; }
+    #status {
+      display: none;
+      padding: 9px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+    #status.ok { display: block; background: var(--ok-bg); color: var(--ok-text); }
+    #status.err { display: block; background: var(--err-bg); color: var(--err-text); }
+    .footer {
+      font-size: 11px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin-top: 4px;
+    }
+    .footer a { color: var(--accent); text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #075985;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="badge">24 Property Portals</span>
+    <h1>Listingrail Data Feeds</h1>
+    <p class="subtitle">Import live property listings and daily price-change diffs into Sheets.</p>
+  </header>
+
+  <div id="status" role="status" aria-live="polite"></div>
+
+  <section class="card" aria-label="Keyless previews">
+    <h2>1. Keyless Sandbox Previews</h2>
+    <label for="sandboxSource">Sample portal</label>
+    <select id="sandboxSource">
+      <option value="zumper">zumper (US rentals)</option>
+      <option value="rightmove">rightmove (UK)</option>
+      <option value="redfin">redfin (US)</option>
+      <option value="idealista">idealista (ES/IT/PT)</option>
+    </select>
+    <button type="button" id="btnSandbox">Import Sample Listings</button>
+    <button type="button" class="secondary" id="btnFeedSample">Import Daily Feed Diff Sample</button>
+    <button type="button" class="secondary" id="btnSources">Import All 24 Portals</button>
+  </section>
+
+  <section class="card" aria-label="Live listing search">
+    <h2>2. Live Portal Search (BYOK)</h2>
+    <label for="searchSource">Portal source</label>
+    <select id="searchSource">
+      <option value="rightmove">rightmove (UK)</option>
+      <option value="zillow">zillow (US sale)</option>
+      <option value="zillow-rentals">zillow-rentals (US rent)</option>
+      <option value="zumper">zumper (US rent)</option>
+      <option value="redfin">redfin (US sale)</option>
+      <option value="idealista">idealista (ES/IT/PT)</option>
+    </select>
+    <label for="searchLocation">City, postcode, or portal URL</label>
+    <input id="searchLocation" type="text" placeholder="Manchester or Austin, TX" value="Manchester" />
+    <div class="row">
+      <div>
+        <label for="searchType">Type</label>
+        <select id="searchType">
+          <option value="rent">rent</option>
+          <option value="sale">sale</option>
+        </select>
+      </div>
+      <div>
+        <label for="searchLimit">Limit (1-500)</label>
+        <input id="searchLimit" type="number" min="1" max="500" value="25" />
+      </div>
+    </div>
+    <button type="button" id="btnSearch">Pull Live Listings</button>
+  </section>
+
+  <section class="card" aria-label="Monitor diffs">
+    <h2>3. Daily Monitor Diffs (BYOK)</h2>
+    <label for="monitorId">Monitor ID</label>
+    <input id="monitorId" type="number" min="1" placeholder="1" />
+    <button type="button" id="btnMonitor">Import Latest Diffs</button>
+  </section>
+
+  <section class="card" aria-label="API key settings">
+    <h2>4. Listingrail API Key</h2>
+    <p id="keyState" class="subtitle" style="margin-bottom:6px;">Checking saved key...</p>
+    <label for="apiKeyInput">API Key (stored in your Google UserProperties)</label>
+    <input id="apiKeyInput" type="password" placeholder="re_..." autocomplete="off" />
+    <button type="button" id="btnSaveKey">Save API Key</button>
+    <button type="button" class="secondary" id="btnClearKey">Clear Saved Key</button>
+  </section>
+
+  <footer class="footer">
+    Need automated daily delivery to Sheets, S3, BigQuery, or Webhook?
+    <a href="https://listingrail.com/feeds/" target="_blank" rel="noopener noreferrer">Managed B2B Data Feeds</a> ·
+    <a href="https://listingrail.com/#key" target="_blank" rel="noopener noreferrer">Free 250-credit key</a> ·
+    <a href="https://listingrail.com/privacy/" target="_blank" rel="noopener noreferrer">Privacy</a>
+  </footer>
+
+  <script>
+    function setStatus(kind, msg) {
+      var el = document.getElementById("status");
+      el.className = kind;
+      el.textContent = msg;
+    }
+
+    function setBusy(busy) {
+      var buttons = document.querySelectorAll("button");
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].disabled = busy;
+      }
+    }
+
+    function runRpc(fnName, arg, onOk) {
+      setBusy(true);
+      setStatus("ok", "Running " + fnName + "...");
+      var runner = google.script.run
+        .withSuccessHandler(function (res) {
+          setBusy(false);
+          onOk(res);
+        })
+        .withFailureHandler(function (err) {
+          setBusy(false);
+          setStatus("err", (err && err.message) ? err.message : String(err));
+        });
+      if (arg === undefined) {
+        runner[fnName]();
+      } else {
+        runner[fnName](arg);
+      }
+    }
+
+    function refreshStatus() {
+      google.script.run
+        .withSuccessHandler(function (info) {
+          var keyState = document.getElementById("keyState");
+          keyState.textContent = info.hasApiKey
+            ? "Key saved (ending in ..." + info.keySuffix + ")."
+            : "No key saved. Keyless previews work without a key.";
+          if (info.sources && info.sources.length) {
+            var sel = document.getElementById("searchSource");
+            sel.innerHTML = "";
+            for (var i = 0; i < info.sources.length; i++) {
+              var opt = document.createElement("option");
+              opt.value = info.sources[i].source;
+              opt.textContent = info.sources[i].source + " (" + info.sources[i].countries + ")";
+              sel.appendChild(opt);
+            }
+          }
+        })
+        .withFailureHandler(function () {
+          document.getElementById("keyState").textContent = "Ready (offline source list).";
+        })
+        .sidebarGetStatus();
+    }
+
+    document.getElementById("btnSandbox").addEventListener("click", function () {
+      var src = document.getElementById("sandboxSource").value;
+      runRpc("sidebarImportSandbox", src, function (r) {
+        setStatus("ok", "Imported " + r.rowsWritten + " sample rows into '" + r.sheetName + "'.");
+      });
+    });
+
+    document.getElementById("btnFeedSample").addEventListener("click", function () {
+      runRpc("sidebarImportFeedSample", undefined, function (r) {
+        setStatus("ok", "Imported " + r.rowsWritten + " daily feed-diff rows into '" + r.sheetName + "'.");
+      });
+    });
+
+    document.getElementById("btnSources").addEventListener("click", function () {
+      runRpc("sidebarImportSources", undefined, function (r) {
+        setStatus("ok", "Imported " + r.rowsWritten + " portals into '" + r.sheetName + "'.");
+      });
+    });
+
+    document.getElementById("btnSearch").addEventListener("click", function () {
+      var params = {
+        source: document.getElementById("searchSource").value,
+        location: document.getElementById("searchLocation").value,
+        type: document.getElementById("searchType").value,
+        limit: Number(document.getElementById("searchLimit").value || 25)
+      };
+      runRpc("sidebarImportSearch", params, function (r) {
+        setStatus("ok", "Imported " + r.rowsWritten + " live listings into '" + r.sheetName + "'.");
+      });
+    });
+
+    document.getElementById("btnMonitor").addEventListener("click", function () {
+      var id = document.getElementById("monitorId").value;
+      runRpc("sidebarImportMonitorChanges", id, function (r) {
+        setStatus("ok", "Imported " + r.rowsWritten + " diff rows into '" + r.sheetName + "'.");
+      });
+    });
+
+    document.getElementById("btnSaveKey").addEventListener("click", function () {
+      var key = document.getElementById("apiKeyInput").value;
+      runRpc("sidebarSaveApiKey", key, function (r) {
+        document.getElementById("apiKeyInput").value = "";
+        setStatus("ok", "Saved API key ending in ..." + r.keySuffix + ".");
+        refreshStatus();
+      });
+    });
+
+    document.getElementById("btnClearKey").addEventListener("click", function () {
+      runRpc("sidebarClearApiKey", undefined, function () {
+        setStatus("ok", "Cleared saved API key.");
+        refreshStatus();
+      });
+    });
+
+    refreshStatus();
+  </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# Listingrail Data Feeds for Google Sheets
+
+> MIT-licensed Google Sheets Add-on (Google Apps Script V8) for importing normalized real-estate listings and daily price-change diffs from 24 US, UK, European, and UAE portals via Listingrail Managed B2B Data Feeds.
+
+## Key links
+
+- [Managed B2B Data Feeds](https://listingrail.com/feeds/): self-serve Feed ($499/mo) and Managed Custom Feed ($1,500+/mo) delivery to Sheets, S3, BigQuery, Snowflake, Postgres, or Webhooks
+- [Free 250-credit API key](https://listingrail.com/#key): email-only signup, no card, 250 free live listings every month
+- [API documentation](https://listingrail.com/docs/): full endpoint, filter, and schema reference
+- [GitHub repository](https://github.com/benthepythondev00/listingrail-sheets-addon): source code, Apps Script V8 manifest, tests, and Google Workspace Marketplace submission kit
+
+## Custom Google Sheets formulas
+
+- `=LISTINGRAIL_SOURCES()`: lists all 24 supported portals (keyless)
+- `=LISTINGRAIL_SAMPLE("zumper")`: cached normalized sample listings (keyless)
+- `=LISTINGRAIL_FEED_SAMPLE()`: daily Manchester feed-diff rows (keyless)
+- `=LISTINGRAIL_SEARCH(source, location, type, limit, minPrice, maxPrice, minBeds)`: live portal search (BYOK)
+- `=LISTINGRAIL_MONITOR_CHANGES(monitorId)`: daily new, removed, and price-changed monitor diffs (BYOK)
+
+## Key facts
+
+- Least-privilege OAuth scopes: `spreadsheets.currentonly` (`@OnlyCurrentDoc`), `script.external_request` (whitelisted to `https://listingrail.com/`), `script.container.ui`
+- Formula-injection protection on untrusted portal text fields
+- License: MIT

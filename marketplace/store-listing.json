@@ -1,0 +1,31 @@
+{
+  "appName": "Listingrail Data Feeds for Google Sheets",
+  "shortDescription": "Pull live real-estate listings and daily price-change diffs from 24 property portals directly into Google Sheets.",
+  "detailedDescription": "Listingrail Data Feeds brings normalized real-estate and rental market data from 24 US, UK, European, and UAE portals into Google Sheets without writing scrapers.\n\nKey features:\n- Keyless sandbox previews: test real Zumper, Rightmove, Redfin, and Idealista sample rows and daily Manchester market diffs before creating an account.\n- Custom spreadsheet formulas: =LISTINGRAIL_SOURCES(), =LISTINGRAIL_SAMPLE(\"zumper\"), =LISTINGRAIL_FEED_SAMPLE(), =LISTINGRAIL_SEARCH(source, location, type, limit), and =LISTINGRAIL_MONITOR_CHANGES(monitorId).\n- Interactive sidebar: search live portals or pull daily new, removed, and price-changed monitor diffs into formatted spreadsheet tabs.\n- Least-privilege security: uses @OnlyCurrentDoc (spreadsheets.currentonly) and locks external requests to https://listingrail.com/.\n\nBilling is transparent: 250 free live listings per month with no card, or upgrade to Managed B2B Data Feeds (daily monitors, 250,000+ credits, and S3/BigQuery/Webhook delivery) at https://listingrail.com/feeds/.",
+  "category": "Business Tools",
+  "pricing": "Free with paid features (BYOK API key; 250 free monthly listings, paid plans from $9 pack or $49/mo; Managed B2B Data Feeds from $499/mo)",
+  "applicationUrl": "https://listingrail.com/feeds/",
+  "privacyPolicyUrl": "https://listingrail.com/privacy/",
+  "termsOfServiceUrl": "https://listingrail.com/terms/",
+  "supportUrl": "https://listingrail.com/docs/",
+  "developerName": "Listingrail",
+  "developerWebsite": "https://listingrail.com/",
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/spreadsheets.currentonly",
+    "https://www.googleapis.com/auth/script.external_request",
+    "https://www.googleapis.com/auth/script.container.ui"
+  ],
+  "scopeJustifications": {
+    "https://www.googleapis.com/auth/spreadsheets.currentonly": "Writes imported real-estate listing tables and daily monitor diff rows strictly into the active spreadsheet open by the user (@OnlyCurrentDoc). Never reads or modifies any other spreadsheet or Drive file.",
+    "https://www.googleapis.com/auth/script.external_request": "Sends HTTPS requests exclusively to https://listingrail.com/ (enforced via urlFetchWhitelist) to fetch portal catalogs, keyless sandbox previews, live listing searches, and daily monitor diffs.",
+    "https://www.googleapis.com/auth/script.container.ui": "Displays the Listingrail Data Feeds sidebar and custom menu inside Google Sheets so non-developer users can select portals, run imports, and save their BYOK API key."
+  },
+  "urlFetchWhitelist": [
+    "https://listingrail.com/"
+  ],
+  "icons": {
+    "toolbar32": "assets/icon-32.png",
+    "marketplace128": "assets/icon-128.png",
+    "brand512": "assets/icon-512.png"
+  }
+}

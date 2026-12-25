@@ -1,0 +1,47 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://listingrail.com/#organization",
+      "name": "Listingrail",
+      "url": "https://listingrail.com/",
+      "sameAs": [
+        "https://github.com/benthepythondev00"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://github.com/benthepythondev00/listingrail-sheets-addon#app",
+      "name": "Listingrail Data Feeds for Google Sheets",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web, Google Workspace (Google Sheets)",
+      "softwareVersion": "1.0.0",
+      "description": "MIT-licensed Google Sheets Add-on (Apps Script V8) that imports normalized real-estate listings and daily price-change diffs from 24 property portals via Listingrail Managed B2B Data Feeds.",
+      "url": "https://github.com/benthepythondev00/listingrail-sheets-addon",
+      "installUrl": "https://listingrail.com/feeds/",
+      "license": "https://opensource.org/licenses/MIT",
+      "publisher": {
+        "@id": "https://listingrail.com/#organization"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "url": "https://listingrail.com/feeds/"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://github.com/benthepythondev00/listingrail-sheets-addon#source",
+      "name": "listingrail-sheets-addon",
+      "codeRepository": "https://github.com/benthepythondev00/listingrail-sheets-addon",
+      "programmingLanguage": "JavaScript",
+      "runtimePlatform": "Google Apps Script V8",
+      "license": "https://opensource.org/licenses/MIT",
+      "author": {
+        "@id": "https://listingrail.com/#organization"
+      }
+    }
+  ]
+}
